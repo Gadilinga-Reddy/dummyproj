@@ -1,0 +1,101 @@
+### 1️⃣ Root Test — Check if Server is Running
+GET http://127.0.0.1:5000/
+Accept: application/json
+
+
+### 2️⃣ Auth — Login as Default Admin
+POST http://127.0.0.1:5000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@example.com",
+  "password": "password123"
+}
+
+
+### 3️⃣ Auth — Register a New Parent
+POST http://127.0.0.1:5000/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Ravi Kumar",
+  "email": "ravi@example.com",
+  "password": "ravi123",
+  "user_type": "parent",
+  "phone": "+919876543210",
+  "address": "Hyderabad, India"
+}
+
+
+### 4️⃣ Admin — Get All Users
+GET http://127.0.0.1:5000/api/admin/users
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+
+### 5️⃣ Admin — Add a Child Record
+POST http://127.0.0.1:5000/api/admin/children
+Authorization: Bearer YOUR_ACCESS_TOKEN
+Content-Type: application/json
+
+{
+  "name": "Aarav",
+  "date_of_birth": "2020-04-15",
+  "gender": "male",
+  "background": "Found in Delhi",
+  "special_needs": "None",
+  "photo_url": "static/uploads/children/aarav.jpg"
+}
+
+
+### 6️⃣ Admin — Get All Children
+GET http://127.0.0.1:5000/api/admin/children
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+
+### 7️⃣ Parent — View Available Children
+GET http://127.0.0.1:5000/api/parent/children
+Authorization: Bearer YOUR_ACCESS_TOKEN
+
+
+### 8️⃣ Parent — Submit Adoption Application
+POST http://127.0.0.1:5000/api/parent/apply
+Authorization: Bearer YOUR_ACCESS_TOKEN
+Content-Type: application/json
+
+{
+  "child_id": 1,
+  "notes": "We are ready to adopt and provide the best care possible."
+}
+
+
+### 9️⃣ Staff — Get Assigned Parents
+GET http://127.0.0.1:5000/api/staff/assignments
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmcmVzaCI6ZmFsc2UsImlhdCI6MTc2MjYxMjM0NiwianRpIjoiNzU3ODNhOTYtODk3NS00MGJjLWIxM2EtZWFmNjMwZjM3ZjYwIiwidHlwZSI6ImFjY2VzcyIsInN1YiI6MSwibmJmIjoxNzYyNjEyMzQ2LCJjc3JmIjoiZTg2Nzk4ZDctNGNhYy00OWEyLWIwNjctMTI5OTVkYjI0MDgxIiwiZXhwIjoxNzYyNjk4NzQ2fQ.e-GpSI2ObZVcwdJZwQEhclNptezIrP0giGYqrfBDWk4
+
+
+
+### 🔟 Admin — Schedule a Home Visit
+POST http://127.0.0.1:5000/api/admin/home-visits
+Authorization: Bearer YOUR_ACCESS_TOKEN
+Content-Type: application/json
+
+{
+  "parent_id": 2,
+  "staff_id": 1,
+  "visit_date": "2025-11-15T10:00:00",
+  "purpose": "Pre-adoption home inspection"
+}
+
+### Login as Admin
+POST http://127.0.0.1:5000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@example.com",
+  "password": "password123"
+}
+
+
+### 1️⃣1️⃣ Admin — View All Home Visits
+GET http://127.0.0.1:5000/api/admin/home-visits
+Authorization: Bearer YOUR_ACCESS_TOKEN
